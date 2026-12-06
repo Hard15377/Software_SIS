@@ -14,11 +14,14 @@ host (including InfinityFree's `htdocs/`).
   `localStorage`, updates `<html lang>`, `<title>`, all labels and all validation
   messages without reloading.
 - **Dark / light theme** toggle, respecting the OS preference on first visit.
-- **Two interactive mini-projects** built into the page:
+- **Two interactive mini-project demos** built into the page, with links to their
+  full GitHub repositories:
   - *Sorting Algorithm Visualizer* — Bubble Sort & Selection Sort with Shuffle and
-    Speed controls (canvas-based).
+    Speed controls (canvas-based). The standalone project also includes Insertion
+    Sort: [kbtu-dsa-visualizer](https://github.com/Hard15377/kbtu-dsa-visualizer).
   - *Football Match Tracker* — log opponent, score and date; delete entries; all
-    records persisted in `localStorage`.
+    records persisted in `localStorage`:
+    [football-match-tracker](https://github.com/Hard15377/football-match-tracker).
 - **Accessible contact form** — client-side validation in all 3 languages with a
   message *preview only* (no backend, nothing is sent).
 - **Accessibility**: skip-to-content link, semantic landmarks, keyboard navigation,
@@ -49,6 +52,12 @@ no fabricated projects, grades, phone numbers or social links.
 └── AGENTS.md
 ```
 
+The site source is maintained at
+[Hard15377/Software_SIS](https://github.com/Hard15377/Software_SIS). It is a
+static project: there is no package manager, build process or generated output.
+`SUBMISSION_DRAFTS.md`, when present locally, is coursework material and is not
+part of the website deployment.
+
 ## Run locally
 
 No build step required. Either:
@@ -66,13 +75,16 @@ Then visit `http://localhost:8080`.
 
 ## Deploy to InfinityFree
 
-1. Log in to the InfinityFree control panel and open your account's file manager
-   (or connect via FTP).
-2. Upload **all files and folders** from this project into the `htdocs/` directory,
-   keeping the folder structure (`css/`, `js/`, `index.html`, `favicon.svg`).
-3. Make sure `index.html` sits directly inside `htdocs/` (not in a subfolder).
+1. Log in to the InfinityFree control panel and open the file manager, or connect
+   using FTP.
+2. Upload `index.html`, `favicon.svg`, the complete `css/` directory and the
+   complete `js/` directory into `htdocs/`, preserving the folder structure.
+3. Ensure `index.html` sits directly in `htdocs/`, with `css/style.css` and all
+   JavaScript files at their documented relative paths.
 4. Visit your domain — the site is live. PHP/MySQL are not used; any files in
    `htdocs/` are served as-is.
+
+Live site: [https://edigeilesbeksis.infinityfree.me/](https://edigeilesbeksis.infinityfree.me/)
 
 ## License
 

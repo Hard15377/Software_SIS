@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Personal portfolio of Edige Ilesbek — Information Systems student at KBTU." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <title>Personal Portfolio Website</title>
+    <title>Edige Ilesbek — Portfolio</title>
     <link rel="stylesheet" href="css/style.css" />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Edige Ilesbek — Portfolio">
+    <meta property="og:description" content="A multilingual personal portfolio built with static HTML, CSS and JavaScript.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -132,14 +133,20 @@
 
             <article class="card reveal">
               <h3 data-i18n="proj2.title">Sorting Algorithm Visualizer</h3>
-              <p data-i18n="proj2.desc">A small interactive demo of Bubble Sort and Selection Sort: shuffle the array, choose an algorithm, control the speed and watch the bars get sorted — from my Algorithms and Data Structures course.</p>
-              <button type="button" class="btn btn-primary" data-open-modal="visualizer-dialog" data-i18n="proj2.open">Open visualizer</button>
+              <p data-i18n="proj2.desc">A sorting visualizer featuring Bubble Sort, Selection Sort and Insertion Sort. The GitHub repository contains the full project, and a smaller demo is available on this page.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="https://github.com/Hard15377/kbtu-dsa-visualizer" target="_blank" rel="noopener noreferrer" data-i18n="proj2.repo">View project on GitHub</a>
+                <button type="button" class="btn btn-primary" data-open-modal="visualizer-dialog" data-i18n="proj2.open">Open visualizer</button>
+              </div>
             </article>
 
             <article class="card reveal">
               <h3 data-i18n="proj3.title">Football Match Tracker</h3>
               <p data-i18n="proj3.desc">A personal football log: record opponents, scores and dates, delete entries — everything is saved locally in your browser. Made as a fan of the game and a practice in form validation.</p>
-              <button type="button" class="btn btn-primary" data-open-modal="tracker-dialog" data-i18n="proj3.open">Open match tracker</button>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="https://github.com/Hard15377/football-match-tracker" target="_blank" rel="noopener noreferrer" data-i18n="proj3.repo">View project on GitHub</a>
+                <button type="button" class="btn btn-primary" data-open-modal="tracker-dialog" data-i18n="proj3.open">Open match tracker</button>
+              </div>
             </article>
           </div>
         </div>

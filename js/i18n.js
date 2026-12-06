@@ -51,10 +51,12 @@ const I18N = {
     "proj1.title": "Осы көптілді веб-сайт",
     "proj1.desc": "Сіз оқып отырған сайт. Толық SDLC бойынша жасалды: талаптар, жобалау, таза HTML/CSS/JS, үш тіл (қазақ, орыс, ағылшын), тестілеу және орналастыру — мұқият жоспарлау мен жасанды интеллект көмегімен «vibe coding» үлесі.",
     "proj2.title": "Сұрыптау алгоритмдерінің визуализаторы",
-    "proj2.desc": "Көпіршікті және таңдау сұрыптауының шағын интерактивті демонстрациясы: массивті араластырыңыз, алгоритмді таңдаңыз, жылдамдықты реттеңіз және жолақтардың сұрыпталуын көріңіз — «Алгоритмдер және деректер құрылымдары» пәні бойынша.",
+    "proj2.desc": "Bubble Sort, Selection Sort және Insertion Sort алгоритмдерін көрсететін сұрыптау визуализаторы. Толық жоба GitHub репозиторийінде, сондай-ақ осы бетте шағын демонстрациясы бар.",
+    "proj2.repo": "Жобаны GitHub-та көру",
     "proj2.open": "Визуализаторды ашу",
     "proj3.title": "Футболдық матчтар журналы",
-    "proj3.desc": "Жеке футбол журналы: қарсыластарды, есептер мен күндерді жазып отырыңыз, жазбаларды өшіріңіз — бәрі браузеріңізде сақталады. Футбол жанашыры ретінде және форма валидациясын жаттығу үшін жасалды.",
+    "proj3.desc": "Қарсыластарды, есептер мен күндерді жазып, матчтарды өшіруге арналған футбол журналы. Жеке жоба деректерді браузердің localStorage қоймасында сақтайды.",
+    "proj3.repo": "Жобаны GitHub-та көру",
     "proj3.open": "Матчтар журналын ашу",
 
     "hob.title": "Серіктестік, қызығушылықтар және болашақ жоспарлар",
@@ -165,10 +167,12 @@ const I18N = {
     "proj1.title": "Этот многоязычный сайт",
     "proj1.desc": "Сайт, который вы читаете. Создан по полному циклу SDLC: требования, проектирование, чистые HTML/CSS/JS, три языка (казахский, русский, английский), тестирование и развёртывание — сочетание тщательного планирования и «vibe coding» с помощью ИИ.",
     "proj2.title": "Визуализатор алгоритмов сортировки",
-    "proj2.desc": "Небольшая интерактивная демонстрация пузырьковой и сортировки выбором: перемешайте массив, выберите алгоритм, настройте скорость и наблюдайте, как столбцы выстраиваются по порядку — по курсу «Алгоритмы и структуры данных».",
+    "proj2.desc": "Визуализатор алгоритмов Bubble Sort, Selection Sort и Insertion Sort. Полная версия проекта находится в репозитории GitHub, а на этой странице доступна упрощённая демонстрация.",
+    "proj2.repo": "Открыть проект на GitHub",
     "proj2.open": "Открыть визуализатор",
     "proj3.title": "Трекер футбольных матчей",
-    "proj3.desc": "Личный футбольный журнал: записывайте соперников, счёт и даты, удаляйте записи — всё сохраняется локально в вашем браузере. Сделан как болельщик футбола и практика в валидации форм.",
+    "proj3.desc": "Футбольный журнал для записи соперников, счёта и дат с возможностью удалять матчи. Проект хранит данные в localStorage браузера.",
+    "proj3.repo": "Открыть проект на GitHub",
     "proj3.open": "Открыть трекер матчей",
 
     "hob.title": "Хобби, интересы и планы на будущее",
@@ -279,10 +283,12 @@ const I18N = {
     "proj1.title": "This Multilingual Website",
     "proj1.desc": "The site you are reading. Built through the full SDLC: requirements, design, pure HTML/CSS/JS implementation, three languages (kk, ru, en), testing and deployment — a mix of careful planning and AI-assisted “vibe coding”.",
     "proj2.title": "Sorting Algorithm Visualizer",
-    "proj2.desc": "A small interactive demo of Bubble Sort and Selection Sort: shuffle the array, choose an algorithm, control the speed and watch the bars get sorted — from my Algorithms and Data Structures course.",
+    "proj2.desc": "A sorting visualizer featuring Bubble Sort, Selection Sort and Insertion Sort. The GitHub repository contains the full project, and a smaller demo is available on this page.",
+    "proj2.repo": "View project on GitHub",
     "proj2.open": "Open visualizer",
     "proj3.title": "Football Match Tracker",
-    "proj3.desc": "A personal football log: record opponents, scores and dates, delete entries — everything is saved locally in your browser. Made as a fan of the game and a practice in form validation.",
+    "proj3.desc": "A football log for recording opponents, scores and dates, with the option to delete matches. The project stores its data in browser localStorage.",
+    "proj3.repo": "View project on GitHub",
     "proj3.open": "Open match tracker",
 
     "hob.title": "Hobbies, Interests & Future Plans",
@@ -346,6 +352,10 @@ const I18N = {
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
   }
 };
+
+if (typeof window !== "undefined") {
+  window.I18N = I18N;
+}
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { I18N };
