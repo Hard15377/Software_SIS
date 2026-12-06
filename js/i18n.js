@@ -1,362 +1,322 @@
-/**
- * i18n dictionary for the portfolio (kk / ru / en).
- * All user-visible strings live here — content is kept
- * separate from presentation (index.html / css).
- */
-const I18N = {
-  kk: {
-    "doc.title": "Едге Ілесбек — Партфолио",
-    "skip": "Негізгі мазмұнға өту",
-    "menu.label": "Мәзір",
-    "menu.aria": "Мәзірді ашу немесе жабу",
-    "lang.aria": "Тілді таңдау",
-    "theme.aria": "Ашық/қараңғы тақырыпты ауыстыру",
-    "modal.close": "Жабу",
+/* ============================================================
+   Edige Ilesbek — Resume & Portfolio
+   js/i18n.js — all UI strings for kk / ru / en
+   Attached to window.I18N (no ES modules).
+   ============================================================ */
 
-    "nav.home": "Басты бет",
-    "nav.education": "Білім",
-    "nav.projects": "Жобалар",
-    "nav.hobbies": "Серіктестік және жоспарлар",
-    "nav.contact": "Байланыс",
+(function () {
+  "use strict";
 
-    "hero.greeting": "Сәлеметсіз бе, мен —",
-    "hero.role": "ҚБТУ-дың Ақпараттық жүйелер 3-курс студенты",
-    "hero.intro": "Мен адал, пайдалы бағдарламалық қамтамасыз етуді жасауды үйренемін — алгоритмдер, таза код және қарапайым веб-қосымшалар. Осы беттегі барлық нәрсе шынайы: менің білімім, пәндерім және өзім жасаған екі шағын жоба.",
-    "hero.cta.projects": "Жобаларымды көру",
-    "hero.cta.contact": "Байланысу",
+  var I18N = {
+    meta: {
+      defaultLang: "kk",
+      languages: [
+        { code: "kk", label: "ҚАЗ", name: "Қазақша" },
+        { code: "ru", label: "РУС", name: "Русский" },
+        { code: "en", label: "ENG", name: "English" }
+      ]
+    },
 
-    "edu.title": "Білім",
-    "edu.kbtu.name": "Қазақ-Британ техникалық университеті (ҚБТУ)",
-    "edu.kbtu.degree": "Ақпараттық жүйелер бакалавры — 3-курс",
-    "edu.kbtu.desc": "Қазіргі уақытта үшінші курста оқимын: бағдарламалау, алгоритмдер және бағдарламалық инженерия негіздеріне назар аударамын.",
-    "edu.school.name": "Жеңіс мектебі",
-    "edu.school.place": "Жетісай, Қазақстан",
-    "edu.school.desc": "Университетке дейін орта білімімді аяқтаған мектебім.",
-    "subjects.title": "Аяқтаған пәндер",
-    "subj.calc1": "Математикалық анализ 1",
-    "subj.calc1.desc": "Математикалық анализ негіздері: функциялар, шектер, туындылар және оларды қолдану.",
-    "subj.calc2": "Математикалық анализ 2",
-    "subj.calc2.desc": "Интегралдау әдістері, тізбектер мен қатарлар және көп айнымалы функцияларға кіріспе.",
-    "subj.pp1": "Бағдарламалау принциптері 1",
-    "subj.pp1.desc": "Бағдарламалаудың негізгі ұғымдары: айнымалылар, шартты операторлар, циклдер, функциялар және негізгі есептерді шешу.",
-    "subj.pp2": "Бағдарламалау принциптері 2",
-    "subj.pp2.desc": "Объектіге бағытталған бағдарламалау, кодтағы деректер құрылымдарымен жұмыс және ірі құрылымды жобалар.",
-    "subj.ads": "Алгоритмдер және деректер құрылымдары",
-    "subj.ads.desc": "Сұрыптау, іздеу, тізімдер, ағаштар және графтар, алгоритмдердің тиімділігін талдау — төмендегі визуализатордың негізі.",
-    "subj.eng": "Ағылшын тілі C1",
-    "subj.eng.desc": "Қолданбалы ағылшын тілі: техникалық оқу, жазу және презентациялар.",
+    titles: {
+      kk: "Едиге Иілебек — Резюме мен портфолио",
+      ru: "Едиге Илесбек — Резюме и портфолио",
+      en: "Edige Ilesbek — Resume & Portfolio"
+    },
 
-    "projects.title": "Жобалар",
-    "projects.note": "Тек үш нақты жоба — ештеңе ойлап табылған жоқ.",
-    "proj1.title": "Осы көптілді веб-сайт",
-    "proj1.desc": "Сіз оқып отырған сайт. Толық SDLC бойынша жасалды: талаптар, жобалау, таза HTML/CSS/JS, үш тіл (қазақ, орыс, ағылшын), тестілеу және орналастыру — мұқият жоспарлау мен жасанды интеллект көмегімен «vibe coding» үлесі.",
-    "proj2.title": "Сұрыптау алгоритмдерінің визуализаторы",
-    "proj2.desc": "Bubble Sort, Selection Sort және Insertion Sort алгоритмдерін көрсететін сұрыптау визуализаторы. Толық жоба GitHub репозиторийінде, сондай-ақ осы бетте шағын демонстрациясы бар.",
-    "proj2.repo": "Жобаны GitHub-та көру",
-    "proj2.open": "Визуализаторды ашу",
-    "proj3.title": "Футболдық матчтар журналы",
-    "proj3.desc": "Қарсыластарды, есептер мен күндерді жазып, матчтарды өшіруге арналған футбол журналы. Жеке жоба деректерді браузердің localStorage қоймасында сақтайды.",
-    "proj3.repo": "Жобаны GitHub-та көру",
-    "proj3.open": "Матчтар журналын ашу",
+    kk: {
+      nav: {
+        about: "Өзім туралы",
+        education: "Білім",
+        projects: "Жобалар",
+        interests: "Қызығушылықтар",
+        contact: "Байланыс",
+        menu: "Мәзірді ашу немесе жабу",
+        langLabel: "Тіл"
+      },
+      hero: {
+        role: "KBTU-дағы Ақпараттық жүйелер мамандығының 3-курс студенті | Болашақ бағдарламашы",
+        bio: "Мен — Қазақ-Британ техникалық университетінің «Ақпараттық жүйелер» мамандығының 3-курс студентімін. Бағдарламалау, алгоритмдер мен веб-технологияларды зерттеп, оқу барысында бірнеше оқу жобасын жасап шықтым. Мақсатым — сенімді веб және серверлік жүйелер құратын кәсіби бағдарламашы болу.",
+        viewProjects: "Жобаларды көру",
+        contactMe: "Байланысу",
+        print: "Басып шығару / PDF"
+      },
+      education: {
+        title: "Білім",
+        university: "Қазақ-Британ техникалық университеті (KBTU)",
+        universityDetail: "Алматы, Қазақстан — «Ақпараттық жүйелер» мамандығы, 3-курс",
+        school: "Жеңіс мектебі",
+        schoolDetail: "Жетісай, Қазақстан",
+        subjectsTitle: "Аяқтаған пәндерім",
+        subjects: [
+          { name: "Математикалық анализ 1", desc: "Шектер, туындылар мен функцияларды зерттеуді қамтитын математикалық анализдің бірінші курсы." },
+          { name: "Математикалық анализ 2", desc: "Интегралдау, қатарлар және көп айнымалы функцияларды қамтитын математикалық анализдің екінші курсы." },
+          { name: "Бағдарламалау 1", desc: "Айнымалылар, шарттар, циклдер мен функцияларды қоса алғанда, бағдарламалау негіздері." },
+          { name: "Бағдарламалау 2", desc: "Объектіге бағдарланған бағдарламалау және күрделі деректер құрылымдарын қолдану." },
+          { name: "Алгоритмдер және деректер құрылымдары", desc: "Сұрыптау, іздеу алгоритмдері мен негізгі деректер құрылымдарын олардың күрделілігімен бірге зерттеу." },
+          { name: "Ағылшын тілі C1", desc: "Академиялық және кәсіби мақсаттағы жоғары деңгейлі ағылшын тілі курсы." }
+        ]
+      },
+      projects: {
+        title: "Жобалар мен дағдылар",
+        subtitle: "Нақты жасаған оқу жобаларым (басты код GitHub-та).",
+        viewOnGithub: "GitHub-та көру",
+        skillsTitle: "Дағдылар",
+        items: [
+          {
+            name: "Жеке көтілділік резюме вебсайты",
+            desc: "Толық ӘҚТ (SDLC) процестігі бойынша жасалған, семантикалық HTML5, CSS3 және Vanilla JS негізіндегі үштілді статикалық портфолио.",
+            tags: ["HTML5", "CSS3", "JavaScript", "i18n"]
+          },
+          {
+            name: "KBTU DSA сұрыптау алгоритмі визуализаторы",
+            desc: "Көпіршікті, таңдау және қосу сұрыптауларын салыстыру/ауыстыру сандары мен жылдамдық реттеуімен көрсететін интерактивті браузер құралы.",
+            tags: ["JavaScript", "Алгоритмдер", "Визуализация"]
+          },
+          {
+            name: "Футбол матчтары мен нәтижелер трекері",
+            desc: "Әуесқой футбол матчтарын, голдар мен жеңіс пайызын localStorage сақтауымен қадағалайтын жауапты веб-қосымша.",
+            tags: ["JavaScript", "localStorage", "Responsive UI"]
+          }
+        ]
+      },
+      interests: {
+        title: "Қызығушылықтар мен болашақ жоспарлар",
+        hobbiesTitle: "Қызығушылықтар",
+        hobbies: "Видео ойындар ойнау, футбол ойнау.",
+        plansTitle: "Болашақ жоспарлар",
+        plans: "KBTU-ны тәмамдап, сенімді веб және серверлік жүйелер құратын кәсіби бағдарламашы болып өсу."
+      },
+      contact: {
+        title: "Байланыс",
+        intro: "Сұрағыңыз болса, маған электрондық пошта арқылы жазыңыз немесе төмендегі пішінді толтырыңыз.",
+        formTitle: "Хабарлама жіберу",
+        nameLabel: "Атыңыз",
+        namePlaceholder: "Аты-жөніңіз",
+        emailLabel: "Электрондық пошта",
+        emailPlaceholder: "siz@example.com",
+        messageLabel: "Хабарлама",
+        messagePlaceholder: "Хабарламаңызды жазыңыз...",
+        send: "Хабарлама жіберу",
+        previewTitle: "Хабарлама дайын — растау үшін төмендегі батырманы басыңыз.",
+        openMailApp: "Пошта қосымшасын ашу",
+        clear: "Тазарту",
+        errors: {
+          name: "Аты-жөніңізді енгізіңіз.",
+          email: "Жарамды электрондық пошта мекенжайын енгізіңіз.",
+          message: "Хабарламаңыз кемінде 10 таңбадан тұруы керек."
+        },
+        success: "Рақмет! Хабарламаңыз дайын — жіберу үшін пошта қосымшаңыз ашылады."
+      },
+      footer: {
+        privacyTitle: "Құпиялық туралы мәлімдеме",
+        privacy: "Бұл сайтта телефон, мекенжай немесе бағалар сияқты жеке деректер жарияланбайды. Пішін деректері серверге жіберілмейді — хабарлама тек сіздің пошта қосымшаңыз арқылы жазылады. Басым тіл мен тақырып режимі тек сіздің браузеріңізде сақталады.",
+        rights: "Барлық құқықтар қорғалған.",
+        license: "MIT лицензиясы"
+      },
+      a11y: {
+        skip: "Негізгі мазмұнға өту",
+        printIcon: "Резюмені басып шығару",
+        projectIcon: "{name} жобасының GitHub репозиторийі",
+        themeToggle: "Ашық/қараңғы режимді ауыстыру"
+      }
+    },
 
-    "hob.title": "Серіктестік, қызығушылықтар және болашақ жоспарлар",
-    "hob.games.title": "Видео ойындар",
-    "hob.games.desc": "Бос уақытымда видео ойындар ойнаймын — сонымен қатар бағдарламалық қамтамасыз етудің іштей қалай жұмыс істейтініне қызығушылықты ояндырды.",
-    "hob.football.title": "Футбол",
-    "hob.football.desc": "Футбол ойнаймын және матчтарды қадалаймын — сондықтан бұл сайтта матчтар журналы бар.",
-    "hob.plans.title": "Болашақ жоспарлар: бағдарламашы-инженер",
-    "hob.plans.step1": "ҚБТУ-да Ақпараттық жүйелер мамандығын бітіру.",
-    "hob.plans.step2": "Осы сайттағы сияқты нақты жобалар арқылы тәжірибе жинақтау.",
-    "hob.plans.step3": "Университетті бітіргеннен кейін Бағдарламашы-инженер мамандығында мансабымды бастау.",
+    ru: {
+      nav: {
+        about: "Обо мне",
+        education: "Образование",
+        projects: "Проекты",
+        interests: "Интересы",
+        contact: "Контакты",
+        menu: "Открыть или закрыть меню",
+        langLabel: "Язык"
+      },
+      hero: {
+        role: "Студент 3-го курса КБТУ по специальности «Информационные системы» | Начинающий инженер-программист",
+        bio: "Я студент 3-го курса Казахстанско-Британского технического университета по специальности «Информационные системы». Изучаю программирование, алгоритмы и веб-технологии, в процессе учёбы создал несколько учебных проектов. Моя цель — стать профессиональным инженером-программистом, создающим надёжные веб- и серверные системы.",
+        viewProjects: "Посмотреть проекты",
+        contactMe: "Связаться",
+        print: "Печать / Сохранить в PDF"
+      },
+      education: {
+        title: "Образование",
+        university: "Казахстанско-Британский технический университет (KBTU)",
+        universityDetail: "Алматы, Казахстан — специальность «Информационные системы», 3-й курс",
+        school: "Школа «Жеңіс»",
+        schoolDetail: "Джетысай (Жетісай), Казахстан",
+        subjectsTitle: "Завершённые предметы",
+        subjects: [
+          { name: "Математический анализ 1", desc: "Первый курс математического анализа: пределы, производные и исследование функций." },
+          { name: "Математический анализ 2", desc: "Второй курс математического анализа: интегрирование, ряды и функции нескольких переменных." },
+          { name: "Программирование 1", desc: "Основы программирования: переменные, условия, циклы и функции." },
+          { name: "Программирование 2", desc: "Объектно-ориентированное программирование и работа со сложными структурами данных." },
+          { name: "Алгоритмы и структуры данных", desc: "Изучение алгоритмов сортировки и поиска, основных структур данных и их сложности." },
+          { name: "Английский язык C1", desc: "Курс английского языка продвинутого уровня для академических и профессиональных целей." }
+        ]
+      },
+      projects: {
+        title: "Проекты и навыки",
+        subtitle: "Реальные учебные проекты (исходный код открыт на GitHub).",
+        viewOnGithub: "Открыть на GitHub",
+        skillsTitle: "Навыки",
+        items: [
+          {
+            name: "Личный многоязычный сайт-резюме",
+            desc: "Статическое портфолио на трёх языках, созданное по полному циклу разработки (SDLC) на семантическом HTML5, CSS3 и Vanilla JS.",
+            tags: ["HTML5", "CSS3", "JavaScript", "i18n"]
+          },
+          {
+            name: "KBTU DSA визуализатор алгоритмов сортировки",
+            desc: "Интерактивный браузерный инструмент, наглядно показывающий сортировки пузырьком, выбором и вставками со счётчиками сравнений/обменов и настройкой скорости.",
+            tags: ["JavaScript", "Алгоритмы", "Визуализация"]
+          },
+          {
+            name: "Трекер футбольных матчей и результатов",
+            desc: "Адаптивное веб-приложение для учёта любительских матчей, голов и процента побед с сохранением данных в localStorage.",
+            tags: ["JavaScript", "localStorage", "Responsive UI"]
+          }
+        ]
+      },
+      interests: {
+        title: "Интересы и планы на будущее",
+        hobbiesTitle: "Интересы",
+        hobbies: "Видеоигры, футбол.",
+        plansTitle: "Планы на будущее",
+        plans: "Окончить КБТУ и вырасти в профессионального инженера-программиста, создающего надёжные веб- и серверные системы."
+      },
+      contact: {
+        title: "Контакты",
+        intro: "Если у вас есть вопросы, напишите мне на электронную почту или заполните форму ниже.",
+        formTitle: "Отправить сообщение",
+        nameLabel: "Ваше имя",
+        namePlaceholder: "Имя и фамилия",
+        emailLabel: "Электронная почта",
+        emailPlaceholder: "vy@example.com",
+        messageLabel: "Сообщение",
+        messagePlaceholder: "Введите ваше сообщение...",
+        send: "Отправить сообщение",
+        previewTitle: "Сообщение готово — нажмите кнопку ниже для подтверждения.",
+        openMailApp: "Открыть почтовое приложение",
+        clear: "Очистить",
+        errors: {
+          name: "Пожалуйста, введите ваше имя.",
+          email: "Пожалуйста, введите корректный адрес электронной почты.",
+          message: "Сообщение должно содержать не менее 10 символов."
+        },
+        success: "Спасибо! Ваше сообщение подготовлено — откроется ваше почтовое приложение для отправки."
+      },
+      footer: {
+        privacyTitle: "Заявление о конфиденциальности",
+        privacy: "На этом сайте не публикуются личные данные: телефон, адрес, оценки и т.п. Данные формы не отправляются на сервер — письмо формируется через ваше почтовое приложение. Выбранный язык и тема сохраняются только в вашем браузере.",
+        rights: "Все права защищены.",
+        license: "Лицензия MIT"
+      },
+      a11y: {
+        skip: "Перейти к основному содержимому",
+        printIcon: "Распечатать резюме",
+        projectIcon: "GitHub-репозиторий проекта {name}",
+        themeToggle: "Переключить светлую/тёмную тему"
+      }
+    },
 
-    "con.title": "Байланыс",
-    "con.intro": "Менімен байланысудың ең жылдам жолы — электрондық пошта.",
-    "con.email.label": "Менің ашық поштам",
-    "form.name": "Сіздің атыңыз",
-    "form.email": "Сіздің поштаңыз",
-    "form.message": "Сіздің хабарламаңыз",
-    "form.preview": "Хабарламаны алдын ала көру",
-    "form.note": "Бұл форма ешнәрсені жібермейді және сервері жоқ — ол хабарламаңыздың алдын ала көрінісін ғана көрсетеді. Маған жазу үшін жоғарыдағы пошта сілтемесін пайдаланыңыз.",
-    "form.err.name": "Атыңызды енгізіңіз (кемінде 2 таңба).",
-    "form.err.email": "Дұрыс электрондық пошта мекенжайын енгізіңіз.",
-    "form.err.message": "Хабарламаңызды енгізіңіз (кемінде 10 таңба).",
-    "form.preview.title": "Хабарламаңыздың алдын ала көрінісі:",
-    "form.preview.to": "Кімге",
+    en: {
+      nav: {
+        about: "About",
+        education: "Education",
+        projects: "Projects",
+        interests: "Interests",
+        contact: "Contact",
+        menu: "Open or close menu",
+        langLabel: "Language"
+      },
+      hero: {
+        role: "3rd-Year Information Systems Student at KBTU | Aspiring Software Engineer",
+        bio: "I am a 3rd-year Information Systems student at Kazakh-British Technical University. I study programming, algorithms and web technologies, and I have built several course projects along the way. My goal is to grow into a professional Software Engineer building reliable web and backend systems.",
+        viewProjects: "View projects",
+        contactMe: "Contact me",
+        print: "Print / Save as PDF"
+      },
+      education: {
+        title: "Education",
+        university: "Kazakh-British Technical University (KBTU)",
+        universityDetail: "Almaty, Kazakhstan — Information Systems, 3rd year",
+        school: "Jenis School",
+        schoolDetail: "Jetisay, Kazakhstan",
+        subjectsTitle: "Completed subjects",
+        subjects: [
+          { name: "Calculus 1", desc: "A first course in calculus covering limits, derivatives and the study of functions." },
+          { name: "Calculus 2", desc: "A second course in calculus covering integration, series and multivariable functions." },
+          { name: "Programming 1", desc: "Foundations of programming, including variables, conditionals, loops and functions." },
+          { name: "Programming 2", desc: "Object-oriented programming and working with more complex data structures." },
+          { name: "Algorithms and Data Structures", desc: "The study of sorting and searching algorithms, core data structures and their complexity." },
+          { name: "English C1", desc: "An advanced English language course for academic and professional purposes." }
+        ]
+      },
+      projects: {
+        title: "Projects & Skills",
+        subtitle: "Real projects I have built (source code is on GitHub).",
+        viewOnGithub: "View on GitHub",
+        skillsTitle: "Skills",
+        items: [
+          {
+            name: "Personal Multilingual Resume Website",
+            desc: "A static 3-language portfolio built with semantic HTML5, CSS3 and Vanilla JS, following a full SDLC workflow.",
+            tags: ["HTML5", "CSS3", "JavaScript", "i18n"]
+          },
+          {
+            name: "KBTU DSA Sorting Algorithm Visualizer",
+            desc: "An interactive browser tool visualizing Bubble, Selection and Insertion Sort with comparison/swap counters and speed control.",
+            tags: ["JavaScript", "Algorithms", "Visualization"]
+          },
+          {
+            name: "Football Match & Performance Tracker",
+            desc: "A responsive web app tracking amateur football matches, goals and win-rate statistics with localStorage persistence.",
+            tags: ["JavaScript", "localStorage", "Responsive UI"]
+          }
+        ]
+      },
+      interests: {
+        title: "Interests & Future Plans",
+        hobbiesTitle: "Interests",
+        hobbies: "Playing video games, playing football.",
+        plansTitle: "Future Plans",
+        plans: "Graduate from KBTU and grow into a professional Software Engineer building reliable web and backend systems."
+      },
+      contact: {
+        title: "Contact",
+        intro: "If you have any questions, email me directly or use the form below.",
+        formTitle: "Send a message",
+        nameLabel: "Your name",
+        namePlaceholder: "Your full name",
+        emailLabel: "Email address",
+        emailPlaceholder: "you@example.com",
+        messageLabel: "Message",
+        messagePlaceholder: "Write your message...",
+        send: "Send message",
+        previewTitle: "Your message is ready — press the button below to confirm.",
+        openMailApp: "Open email app",
+        clear: "Clear",
+        errors: {
+          name: "Please enter your name.",
+          email: "Please enter a valid email address.",
+          message: "Your message must be at least 10 characters long."
+        },
+        success: "Thank you! Your message is ready — your email app will open to send it."
+      },
+      footer: {
+        privacyTitle: "Privacy statement",
+        privacy: "This site does not publish personal data such as phone number, home address or grades. Form data is never sent to a server — your message is composed through your own email app. Your chosen language and theme are stored only in your browser.",
+        rights: "All rights reserved.",
+        license: "MIT License"
+      },
+      a11y: {
+        skip: "Skip to main content",
+        printIcon: "Print resume",
+        projectIcon: "GitHub repository for project {name}",
+        themeToggle: "Toggle light/dark theme"
+      }
+    }
+  };
 
-    "vis.title": "Сұрыптау алгоритмдерінің визуализаторы",
-    "vis.algorithm": "Алгоритм",
-    "vis.bubble": "Көпіршікті сұрыптау",
-    "vis.selection": "Таңдау сұрыптауы",
-    "vis.speed": "Жылдамдық",
-    "vis.shuffle": "Араластыру",
-    "vis.sort": "Сұрыптау",
-    "vis.canvas.aria": "Сұрыптау алгоритмінің бағандар түріндегі анимациясы",
-    "vis.status.ready": "Дайын. «Араластыру», содан кейін «Сұрыптау» батырмасын басыңыз.",
-    "vis.status.sorting": "Сұрыптау…",
-    "vis.status.done": "Дайын! Жиым сұрыпталды.",
-    "vis.comparisons": "Салыстырулар",
-
-    "track.title": "Футболдық матчтар журналы",
-    "track.opponent": "Қарсылас",
-    "track.score": "Есеп",
-    "track.us": "Біз",
-    "track.them": "Олар",
-    "track.date": "Күні",
-    "track.add": "Матчты қосу",
-    "track.count": "Матчтар саны",
-    "track.empty": "Әзірге матч жоқ. Жоғарыда біріншісін қосыңыз.",
-    "track.err.opponent": "Қарсыластың атын енгізіңіз (кемінде 2 таңба).",
-    "track.err.score": "Дұрыс есеп енгізіңіз (0-99 аралығындағы екі сан).",
-    "track.err.date": "Күнді таңдаңыз.",
-    "track.won": "Ұтқан",
-    "track.lost": "Ұтылған",
-    "track.draw": "Тең",
-    "track.delete": "Матчты өшіру",
-
-    "privacy.title": "Құпиялық туралы мәлімдеме",
-    "privacy.text": "Бұл жеке, коммерциялық емес партфолио. Сайттың сервері жоқ және ешқандай деректерді жинамайды немесе жібермейді. Тіл мен тақырып қалауларыңыз, сондай-ақ жазып алған матчтарыңыз тек сіздің браузеріңізде (localStorage) сақталады. Мұндағы барлық мазмұн нақты және тексерілетін — ойлап табылған жобалар, бағалар, телефон нөмірлері немесе әлеуметтік желілер сілтемелері жоқ.",
-    "footer.built": "Қарапайым HTML, CSS және JavaScript арқылы жасалған. Фреймворктер жоқ, мониторинг жоқ.",
-
-    "months": ["қаң.", "ақп.", "нау.", "сәу.", "мам.", "мау.", "шіл.", "там.", "қыр.", "қаз.", "қар.", "желт."]
-  },
-
-  ru: {
-    "doc.title": "Едиге Илесбек — Портфолио",
-    "skip": "Перейти к основному содержанию",
-    "menu.label": "Меню",
-    "menu.aria": "Открыть или закрыть меню",
-    "lang.aria": "Выбор языка",
-    "theme.aria": "Переключить светлую/тёмную тему",
-    "modal.close": "Закрыть",
-
-    "nav.home": "Главная",
-    "nav.education": "Образование",
-    "nav.projects": "Проекты",
-    "nav.hobbies": "Хобби и планы",
-    "nav.contact": "Контакты",
-
-    "hero.greeting": "Здравствуйте, я —",
-    "hero.role": "Студент 3-го курса «Информационные системы», КБТУ",
-    "hero.intro": "Я учусь создавать честное и полезное ПО — алгоритмы, чистый код и простые веб-приложения. Всё на этой странице — правда: моё образование, мои предметы и два небольших проекта, которые я сделал сам.",
-    "hero.cta.projects": "Мои проекты",
-    "hero.cta.contact": "Связаться",
-
-    "edu.title": "Образование",
-    "edu.kbtu.name": "Казахстанско-Британский технический университет (КБТУ)",
-    "edu.kbtu.degree": "Бакалавриат «Информационные системы» — 3-й курс",
-    "edu.kbtu.desc": "Сейчас на третьем курсе: углублённо изучаю программирование, алгоритмы и основы программной инженерии.",
-    "edu.school.name": "Школа Жеңіс",
-    "edu.school.place": "Жетисай, Казахстан",
-    "edu.school.desc": "Моя предыдущая школа, где я окончил среднее образование перед университетом.",
-    "subjects.title": "Завершённые предметы",
-    "subj.calc1": "Математический анализ 1",
-    "subj.calc1.desc": "Основы анализа: функции, пределы, производные и их применение.",
-    "subj.calc2": "Математический анализ 2",
-    "subj.calc2.desc": "Методы интегрирования, последовательности и ряды, введение в функции нескольких переменных.",
-    "subj.pp1": "Принципы программирования 1",
-    "subj.pp1.desc": "Основы программирования: переменные, условия, циклы, функции и базовое решение задач.",
-    "subj.pp2": "Принципы программирования 2",
-    "subj.pp2.desc": "Объектно-ориентированное программирование, работа со структурами данных в коде и более крупные структурированные проекты.",
-    "subj.ads": "Алгоритмы и структуры данных",
-    "subj.ads.desc": "Сортировка, поиск, списки, деревья и графы, анализ эффективности алгоритмов — идеи, лежащие в основе визуализатора ниже.",
-    "subj.eng": "Английский язык C1",
-    "subj.eng.desc": "Продвинутый академический английский: техническое чтение, письмо и презентации.",
-
-    "projects.title": "Проекты",
-    "projects.note": "Три реальных пункта — ничего не выдумано.",
-    "proj1.title": "Этот многоязычный сайт",
-    "proj1.desc": "Сайт, который вы читаете. Создан по полному циклу SDLC: требования, проектирование, чистые HTML/CSS/JS, три языка (казахский, русский, английский), тестирование и развёртывание — сочетание тщательного планирования и «vibe coding» с помощью ИИ.",
-    "proj2.title": "Визуализатор алгоритмов сортировки",
-    "proj2.desc": "Визуализатор алгоритмов Bubble Sort, Selection Sort и Insertion Sort. Полная версия проекта находится в репозитории GitHub, а на этой странице доступна упрощённая демонстрация.",
-    "proj2.repo": "Открыть проект на GitHub",
-    "proj2.open": "Открыть визуализатор",
-    "proj3.title": "Трекер футбольных матчей",
-    "proj3.desc": "Футбольный журнал для записи соперников, счёта и дат с возможностью удалять матчи. Проект хранит данные в localStorage браузера.",
-    "proj3.repo": "Открыть проект на GitHub",
-    "proj3.open": "Открыть трекер матчей",
-
-    "hob.title": "Хобби, интересы и планы на будущее",
-    "hob.games.title": "Видеоигры",
-    "hob.games.desc": "В свободное время играю в видеоигры — они же пробудили интерес к тому, как программное обеспечение устроено изнутри.",
-    "hob.football.title": "Футбол",
-    "hob.football.desc": "Играю в футбол и слежу за матчами — поэтому на сайте есть собственный трекер матчей.",
-    "hob.plans.title": "Планы на будущее: инженер-программист",
-    "hob.plans.step1": "Окончить степень по информационным системам в КБТУ.",
-    "hob.plans.step2": "Продолжать практиковаться на реальных проектах, как на этой странице.",
-    "hob.plans.step3": "Начать карьеру инженера-программиста после выпуска.",
-
-    "con.title": "Контакты",
-    "con.intro": "Самый быстрый способ связаться со мной — электронная почта.",
-    "con.email.label": "Мой публичный email",
-    "form.name": "Ваше имя",
-    "form.email": "Ваш email",
-    "form.message": "Ваше сообщение",
-    "form.preview": "Предпросмотр сообщения",
-    "form.note": "Эта форма ничего не отправляет и не имеет сервера — она лишь показывает предпросмотр вашего сообщения. Для связи используйте ссылку на почту выше.",
-    "form.err.name": "Введите имя (минимум 2 символа).",
-    "form.err.email": "Введите корректный адрес электронной почты.",
-    "form.err.message": "Введите сообщение (минимум 10 символов).",
-    "form.preview.title": "Предпросмотр вашего сообщения:",
-    "form.preview.to": "Кому",
-
-    "vis.title": "Визуализатор алгоритмов сортировки",
-    "vis.algorithm": "Алгоритм",
-    "vis.bubble": "Пузырьковая сортировка",
-    "vis.selection": "Сортировка выбором",
-    "vis.speed": "Скорость",
-    "vis.shuffle": "Перемешать",
-    "vis.sort": "Сортировать",
-    "vis.canvas.aria": "Анимация алгоритма сортировки в виде столбцов",
-    "vis.status.ready": "Готово. Нажмите «Перемешать», затем «Сортировать».",
-    "vis.status.sorting": "Сортировка…",
-    "vis.status.done": "Готово! Массив отсортирован.",
-    "vis.comparisons": "Сравнений",
-
-    "track.title": "Трекер футбольных матчей",
-    "track.opponent": "Соперник",
-    "track.score": "Счёт",
-    "track.us": "Мы",
-    "track.them": "Они",
-    "track.date": "Дата",
-    "track.add": "Добавить матч",
-    "track.count": "Матчей записано",
-    "track.empty": "Матчей пока нет. Добавьте первый выше.",
-    "track.err.opponent": "Введите название соперника (минимум 2 символа).",
-    "track.err.score": "Введите корректный счёт (два числа от 0 до 99).",
-    "track.err.date": "Выберите дату.",
-    "track.won": "Победа",
-    "track.lost": "Поражение",
-    "track.draw": "Ничья",
-    "track.delete": "Удалить матч",
-
-    "privacy.title": "Заявление о конфиденциальности",
-    "privacy.text": "Это личное некоммерческое портфолио. У сайта нет серверной части, он не собирает и не отправляет личные данные. Ваши язык и тема, а также записанные матчи хранятся только в вашем браузере (localStorage). Весь материал здесь реален и проверяем — никаких выдуманных проектов, оценок, телефонов или ссылок на соцсети.",
-    "footer.built": "Создано на чистых HTML, CSS и JavaScript. Без фреймворков и слежки.",
-
-    "months": ["янв.", "февр.", "марта", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."]
-  },
-
-  en: {
-    "doc.title": "Edige Ilesbek — Portfolio",
-    "skip": "Skip to main content",
-    "menu.label": "Menu",
-    "menu.aria": "Open or close the menu",
-    "lang.aria": "Language selection",
-    "theme.aria": "Toggle light/dark theme",
-    "modal.close": "Close",
-
-    "nav.home": "Home",
-    "nav.education": "Education",
-    "nav.projects": "Projects",
-    "nav.hobbies": "Hobbies & Plans",
-    "nav.contact": "Contact",
-
-    "hero.greeting": "Hello, I'm",
-    "hero.role": "3rd-year Information Systems student at KBTU",
-    "hero.intro": "I'm learning to build honest, useful software — algorithms, clean code and simple web apps. Everything on this page is real: my education, my subjects and two small projects I made myself.",
-    "hero.cta.projects": "See my projects",
-    "hero.cta.contact": "Contact me",
-
-    "edu.title": "Education",
-    "edu.kbtu.name": "Kazakh-British Technical University (KBTU)",
-    "edu.kbtu.degree": "Bachelor's in Information Systems — 3rd year",
-    "edu.kbtu.desc": "Currently in my third year, focusing on programming, algorithms and software engineering fundamentals.",
-    "edu.school.name": "Jenis School",
-    "edu.school.place": "Jetisay, Kazakhstan",
-    "edu.school.desc": "My previous school, where I finished my secondary education before university.",
-    "subjects.title": "Completed Subjects",
-    "subj.calc1": "Calculus 1",
-    "subj.calc1.desc": "Foundations of calculus: functions, limits, derivatives and their applications.",
-    "subj.calc2": "Calculus 2",
-    "subj.calc2.desc": "Integration techniques, sequences and series, and an introduction to multivariable functions.",
-    "subj.pp1": "Programming Principles 1",
-    "subj.pp1.desc": "Core programming fundamentals: variables, conditionals, loops, functions and basic problem solving.",
-    "subj.pp2": "Programming Principles 2",
-    "subj.pp2.desc": "Object-oriented programming, working with data structures in code and larger, structured projects.",
-    "subj.ads": "Algorithms and Data Structures",
-    "subj.ads.desc": "Sorting, searching, lists, trees and graphs, with analysis of algorithm efficiency — the ideas behind the visualizer below.",
-    "subj.eng": "English C1",
-    "subj.eng.desc": "Advanced academic English, including technical reading, writing and presentations.",
-
-    "projects.title": "Projects",
-    "projects.note": "Three real items only — nothing here is invented.",
-    "proj1.title": "This Multilingual Website",
-    "proj1.desc": "The site you are reading. Built through the full SDLC: requirements, design, pure HTML/CSS/JS implementation, three languages (kk, ru, en), testing and deployment — a mix of careful planning and AI-assisted “vibe coding”.",
-    "proj2.title": "Sorting Algorithm Visualizer",
-    "proj2.desc": "A sorting visualizer featuring Bubble Sort, Selection Sort and Insertion Sort. The GitHub repository contains the full project, and a smaller demo is available on this page.",
-    "proj2.repo": "View project on GitHub",
-    "proj2.open": "Open visualizer",
-    "proj3.title": "Football Match Tracker",
-    "proj3.desc": "A football log for recording opponents, scores and dates, with the option to delete matches. The project stores its data in browser localStorage.",
-    "proj3.repo": "View project on GitHub",
-    "proj3.open": "Open match tracker",
-
-    "hob.title": "Hobbies, Interests & Future Plans",
-    "hob.games.title": "Video Games",
-    "hob.games.desc": "I enjoy playing video games in my free time — they also sparked my curiosity about how software works from the inside.",
-    "hob.football.title": "Football",
-    "hob.football.desc": "I play football and follow matches — that is why this site has its own match tracker.",
-    "hob.plans.title": "Future Plans: Software Engineer",
-    "hob.plans.step1": "Finish my Information Systems degree at KBTU.",
-    "hob.plans.step2": "Keep practising through real projects like the ones on this page.",
-    "hob.plans.step3": "Start my career as a Software Engineer after graduation.",
-
-    "con.title": "Contact",
-    "con.intro": "The fastest way to reach me is by email.",
-    "con.email.label": "My public email",
-    "form.name": "Your name",
-    "form.email": "Your email",
-    "form.message": "Your message",
-    "form.preview": "Preview message",
-    "form.note": "This form does not send anything and has no server — it only shows a preview of your message. Please use the email link above to contact me.",
-    "form.err.name": "Please enter your name (at least 2 characters).",
-    "form.err.email": "Please enter a valid email address.",
-    "form.err.message": "Please enter a message (at least 10 characters).",
-    "form.preview.title": "Preview of your message:",
-    "form.preview.to": "To",
-
-    "vis.title": "Sorting Algorithm Visualizer",
-    "vis.algorithm": "Algorithm",
-    "vis.bubble": "Bubble Sort",
-    "vis.selection": "Selection Sort",
-    "vis.speed": "Speed",
-    "vis.shuffle": "Shuffle",
-    "vis.sort": "Sort",
-    "vis.canvas.aria": "Animation of a sorting algorithm shown as bars",
-    "vis.status.ready": "Ready. Press Shuffle, then Sort.",
-    "vis.status.sorting": "Sorting…",
-    "vis.status.done": "Done! The array is sorted.",
-    "vis.comparisons": "Comparisons",
-
-    "track.title": "Football Match Tracker",
-    "track.opponent": "Opponent",
-    "track.score": "Score",
-    "track.us": "Us",
-    "track.them": "Them",
-    "track.date": "Date",
-    "track.add": "Add match",
-    "track.count": "Matches logged",
-    "track.empty": "No matches yet. Add your first one above.",
-    "track.err.opponent": "Please enter an opponent (at least 2 characters).",
-    "track.err.score": "Please enter a valid score (two numbers between 0 and 99).",
-    "track.err.date": "Please pick a date.",
-    "track.won": "Won",
-    "track.lost": "Lost",
-    "track.draw": "Draw",
-    "track.delete": "Delete match",
-
-    "privacy.title": "Privacy Statement",
-    "privacy.text": "This is a personal, non-commercial portfolio. The site has no backend and does not collect or send personal data anywhere. Your language and theme preferences, and any football matches you log, are stored only in your own browser (localStorage). All content here is real and verifiable — no invented projects, grades, phone numbers or social links.",
-    "footer.built": "Built with plain HTML, CSS and JavaScript. No frameworks, no tracking.",
-
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-  }
-};
-
-if (typeof window !== "undefined") {
   window.I18N = I18N;
-}
-
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { I18N };
-}
+})();

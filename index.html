@@ -1,301 +1,193 @@
-<!doctype html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal portfolio of Edige Ilesbek — Information Systems student at KBTU." />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <title>Edige Ilesbek — Portfolio</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Edige Ilesbek — Portfolio">
-    <meta property="og:description" content="A multilingual personal portfolio built with static HTML, CSS and JavaScript.">
-    <meta name="twitter:card" content="summary_large_image">
-  </head>
-  <body>
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edige Ilesbek — 3rd-year Information Systems student at KBTU. Resume, projects and contacts. Multilingual: Kazakh, Russian, English.">
+  <title>Едиге Иілебек — Резюме мен портфолио</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n-aria="a11y.skip">Негізгі мазмұнға өту</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="#home" class="brand" aria-label="Edige Ilesbek — home">
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Edige Ilesbek — home">
           <span class="brand-mark" aria-hidden="true">EI</span>
           <span class="brand-name">Edige Ilesbek</span>
         </a>
 
-        <button id="nav-toggle" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="menu.aria">
-          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="sr-only" data-i18n="menu.label">Menu</span>
-        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-i18n="nav.about">Өзім туралы</a></li>
+          <li><a href="#education" data-i18n="nav.education">Білім</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Жобалар</a></li>
+          <li><a href="#interests" data-i18n="nav.interests">Қызығушылықтар</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Байланыс</a></li>
+        </ul>
 
-        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-          <ul>
-            <li><a href="#home" data-i18n="nav.home">Home</a></li>
-            <li><a href="#education" data-i18n="nav.education">Education</a></li>
-            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-            <li><a href="#hobbies" data-i18n="nav.hobbies">Hobbies &amp; Plans</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="header-controls">
-          <div class="lang-switch" role="group" data-i18n-aria="lang.aria">
-            <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" data-i18n-aria="nav.langLabel">
+            <button type="button" class="lang-btn" data-lang="kk" aria-pressed="true">ҚАЗ</button>
             <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">РУС</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">ENG</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
           </div>
-          <button id="theme-toggle" class="icon-btn" data-i18n-aria="theme.aria">
-            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria-label="a11y.themeToggle" aria-label="Toggle theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
             </svg>
-            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn hamburger" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" data-i18n-aria-label="nav.menu" aria-label="Open menu">
+            <svg class="icon icon-burger" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
           </button>
         </div>
       </div>
-    </header>
+    </nav>
+  </header>
 
-    <main id="main">
-      <!-- ============ HERO ============ -->
-      <section id="home" class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
-          <h1 id="hero-title" class="hero-name">Edige Ilesbek</h1>
-          <p class="hero-role" data-i18n="hero.role">3rd-year Information Systems student at KBTU</p>
-          <p class="hero-intro" data-i18n="hero.intro">I'm learning to build honest, useful software — algorithms, clean code and simple web apps. Everything on this page is real: my education, my subjects and two small projects I made myself.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">See my projects</a>
-            <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta.contact">Contact me</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ EDUCATION ============ -->
-      <section id="education" class="section" aria-labelledby="edu-title">
-        <div class="container">
-          <h2 id="edu-title" class="section-title reveal" data-i18n="edu.title">Education</h2>
-          <div class="card-grid">
-            <article class="card reveal">
-              <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
-              <p class="card-meta" data-i18n="edu.kbtu.degree">Bachelor's in Information Systems — 3rd year</p>
-              <p data-i18n="edu.kbtu.desc">Currently in my third year, focusing on programming, algorithms and software engineering fundamentals.</p>
-            </article>
-            <article class="card reveal">
-              <h3 data-i18n="edu.school.name">Jenis School</h3>
-              <p class="card-meta" data-i18n="edu.school.place">Jetisay, Kazakhstan</p>
-              <p data-i18n="edu.school.desc">My previous school, where I finished my secondary education before university.</p>
-            </article>
-          </div>
-
-          <h3 class="subsection-title reveal" data-i18n="subjects.title">Completed Subjects</h3>
-          <ul class="subject-list">
-            <li class="card reveal">
-              <h4 data-i18n="subj.calc1">Calculus 1</h4>
-              <p data-i18n="subj.calc1.desc">Foundations of calculus: functions, limits, derivatives and their applications.</p>
-            </li>
-            <li class="card reveal">
-              <h4 data-i18n="subj.calc2">Calculus 2</h4>
-              <p data-i18n="subj.calc2.desc">Integration techniques, sequences and series, and an introduction to multivariable functions.</p>
-            </li>
-            <li class="card reveal">
-              <h4 data-i18n="subj.pp1">Programming Principles 1</h4>
-              <p data-i18n="subj.pp1.desc">Core programming fundamentals: variables, conditionals, loops, functions and basic problem solving.</p>
-            </li>
-            <li class="card reveal">
-              <h4 data-i18n="subj.pp2">Programming Principles 2</h4>
-              <p data-i18n="subj.pp2.desc">Object-oriented programming, working with data structures in code and larger, structured projects.</p>
-            </li>
-            <li class="card reveal">
-              <h4 data-i18n="subj.ads">Algorithms and Data Structures</h4>
-              <p data-i18n="subj.ads.desc">Sorting, searching, lists, trees and graphs, with analysis of algorithm efficiency — the ideas behind the visualizer below.</p>
-            </li>
-            <li class="card reveal">
-              <h4 data-i18n="subj.eng">English C1</h4>
-              <p data-i18n="subj.eng.desc">Advanced academic English, including technical reading, writing and presentations.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ============ PROJECTS ============ -->
-      <section id="projects" class="section section-alt" aria-labelledby="projects-title">
-        <div class="container">
-          <h2 id="projects-title" class="section-title reveal" data-i18n="projects.title">Projects</h2>
-          <p class="section-note reveal" data-i18n="projects.note">Three real items only — nothing here is invented.</p>
-
-          <div class="card-grid">
-            <article class="card reveal">
-              <h3 data-i18n="proj1.title">This Multilingual Website</h3>
-              <p data-i18n="proj1.desc">The site you are reading. Built through the full SDLC: requirements, design, pure HTML/CSS/JS implementation, three languages (kk, ru, en), testing and deployment — a mix of careful planning and AI-assisted “vibe coding”.</p>
-              <p class="card-tags">HTML5 · CSS3 · Vanilla JS · i18n</p>
-            </article>
-
-            <article class="card reveal">
-              <h3 data-i18n="proj2.title">Sorting Algorithm Visualizer</h3>
-              <p data-i18n="proj2.desc">A sorting visualizer featuring Bubble Sort, Selection Sort and Insertion Sort. The GitHub repository contains the full project, and a smaller demo is available on this page.</p>
-              <div class="card-actions">
-                <a class="btn btn-ghost" href="https://github.com/Hard15377/kbtu-dsa-visualizer" target="_blank" rel="noopener noreferrer" data-i18n="proj2.repo">View project on GitHub</a>
-                <button type="button" class="btn btn-primary" data-open-modal="visualizer-dialog" data-i18n="proj2.open">Open visualizer</button>
-              </div>
-            </article>
-
-            <article class="card reveal">
-              <h3 data-i18n="proj3.title">Football Match Tracker</h3>
-              <p data-i18n="proj3.desc">A personal football log: record opponents, scores and dates, delete entries — everything is saved locally in your browser. Made as a fan of the game and a practice in form validation.</p>
-              <div class="card-actions">
-                <a class="btn btn-ghost" href="https://github.com/Hard15377/football-match-tracker" target="_blank" rel="noopener noreferrer" data-i18n="proj3.repo">View project on GitHub</a>
-                <button type="button" class="btn btn-primary" data-open-modal="tracker-dialog" data-i18n="proj3.open">Open match tracker</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ HOBBIES & PLANS ============ -->
-      <section id="hobbies" class="section" aria-labelledby="hobbies-title">
-        <div class="container">
-          <h2 id="hobbies-title" class="section-title reveal" data-i18n="hob.title">Hobbies, Interests &amp; Future Plans</h2>
-          <div class="card-grid">
-            <article class="card reveal">
-              <h3 data-i18n="hob.games.title">Video Games</h3>
-              <p data-i18n="hob.games.desc">I enjoy playing video games in my free time — they also sparked my curiosity about how software works from the inside.</p>
-            </article>
-            <article class="card reveal">
-              <h3 data-i18n="hob.football.title">Football</h3>
-              <p data-i18n="hob.football.desc">I play football and follow matches — that is why this site has its own match tracker.</p>
-            </article>
-          </div>
-
-          <h3 class="subsection-title reveal" data-i18n="hob.plans.title">Future Plans: Software Engineer</h3>
-          <ol class="roadmap">
-            <li class="reveal" data-i18n="hob.plans.step1">Finish my Information Systems degree at KBTU.</li>
-            <li class="reveal" data-i18n="hob.plans.step2">Keep practising through real projects like the ones on this page.</li>
-            <li class="reveal" data-i18n="hob.plans.step3">Start my career as a Software Engineer after graduation.</li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ============ CONTACT ============ -->
-      <section id="contact" class="section section-alt" aria-labelledby="contact-title">
-        <div class="container container-narrow">
-          <h2 id="contact-title" class="section-title reveal" data-i18n="con.title">Contact</h2>
-          <p class="reveal" data-i18n="con.intro">The fastest way to reach me is by email.</p>
-          <p class="contact-email reveal">
-            <span data-i18n="con.email.label">My public email</span>:
-            <a href="mailto:edige.15377@gmail.com">edige.15377@gmail.com</a>
-          </p>
-
-          <form id="contact-form" class="form reveal" novalidate>
-            <div class="form-field">
-              <label for="cf-name" data-i18n="form.name">Your name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
-              <p class="field-error" id="cf-name-error" role="alert" hidden></p>
-            </div>
-            <div class="form-field">
-              <label for="cf-email" data-i18n="form.email">Your email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
-              <p class="field-error" id="cf-email-error" role="alert" hidden></p>
-            </div>
-            <div class="form-field">
-              <label for="cf-message" data-i18n="form.message">Your message</label>
-              <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-error"></textarea>
-              <p class="field-error" id="cf-message-error" role="alert" hidden></p>
-            </div>
-            <button type="submit" class="btn btn-primary" data-i18n="form.preview">Preview message</button>
-            <p class="form-note" data-i18n="form.note">This form does not send anything and has no server — it only shows a preview of your message. Please use the email link above to contact me.</p>
-            <output id="contact-preview" class="contact-preview" aria-live="polite" hidden></output>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
+  <main id="main">
+    <!-- 1. Hero / Summary -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container">
-        <h2 class="footer-title" data-i18n="privacy.title">Privacy Statement</h2>
-        <p class="privacy-text" data-i18n="privacy.text">This is a personal, non-commercial portfolio. The site has no backend and does not collect or send personal data anywhere. Your language and theme preferences, and any football matches you log, are stored only in your own browser (localStorage). All content here is real and verifiable — no invented projects, grades, phone numbers or social links.</p>
-        <p class="footer-built" data-i18n="footer.built">Built with plain HTML, CSS and JavaScript. No frameworks, no tracking.</p>
-        <p class="footer-copy">&copy; <span id="year">2026</span> Edige Ilesbek</p>
-      </div>
-    </footer>
-
-    <!-- ============ MODAL: SORTING VISUALIZER ============ -->
-    <dialog id="visualizer-dialog" class="modal" aria-labelledby="vis-dialog-title">
-      <div class="modal-head">
-        <h3 id="vis-dialog-title" data-i18n="vis.title">Sorting Algorithm Visualizer</h3>
-        <button type="button" class="icon-btn" data-close-modal data-i18n-aria="modal.close" title="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="vis-controls">
-          <div class="vis-field">
-            <label for="vis-algorithm" data-i18n="vis.algorithm">Algorithm</label>
-            <select id="vis-algorithm">
-              <option value="bubble" data-i18n="vis.bubble">Bubble Sort</option>
-              <option value="selection" data-i18n="vis.selection">Selection Sort</option>
-            </select>
-          </div>
-          <div class="vis-field">
-            <label for="vis-speed" data-i18n="vis.speed">Speed</label>
-            <input id="vis-speed" type="range" min="1" max="50" value="25" />
-          </div>
-          <button type="button" id="vis-shuffle" class="btn btn-ghost" data-i18n="vis.shuffle">Shuffle</button>
-          <button type="button" id="vis-sort" class="btn btn-primary" data-i18n="vis.sort">Sort</button>
+        <p class="hero-kicker">Сәлеметсіз бе, мен</p>
+        <h1 id="hero-heading" class="hero-name">Edige Ilesbek</h1>
+        <p class="hero-role" data-i18n="hero.role">KBTU-дағы Ақпараттық жүйелер мамандығының 3-курс студенті | Болашақ бағдарламашы</p>
+        <p class="hero-bio" data-i18n="hero.bio"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects" data-i18n="hero.viewProjects">Жобаларды көру</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.contactMe">Байланысу</a>
+          <button type="button" class="btn btn-ghost" id="print-btn" data-i18n="hero.print">Басып шығару / PDF</button>
         </div>
-        <canvas id="vis-canvas" width="640" height="280" role="img" data-i18n-aria="vis.canvas.aria"></canvas>
-        <p class="vis-status" aria-live="polite">
-          <span id="vis-status-text" data-i18n="vis.status.ready">Ready. Press Shuffle, then Sort.</span>
-          <span class="vis-comparisons"><span data-i18n="vis.comparisons">Comparisons</span>: <span id="vis-comparison-count">0</span></span>
+        <p class="hero-email">
+          <a href="mailto:edige.15377@gmail.com">edige.15377@gmail.com</a>
         </p>
       </div>
-    </dialog>
+    </section>
 
-    <!-- ============ MODAL: FOOTBALL MATCH TRACKER ============ -->
-    <dialog id="tracker-dialog" class="modal" aria-labelledby="track-dialog-title">
-      <div class="modal-head">
-        <h3 id="track-dialog-title" data-i18n="track.title">Football Match Tracker</h3>
-        <button type="button" class="icon-btn" data-close-modal data-i18n-aria="modal.close" title="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18"/>
-          </svg>
-        </button>
+    <!-- 2. Education & Subjects -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 class="section-title" id="education-heading" data-i18n="education.title">Білім</h2>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <h3 data-i18n="education.university"></h3>
+            <p class="muted" data-i18n="education.universityDetail"></p>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <h3 data-i18n="education.school"></h3>
+            <p class="muted" data-i18n="education.schoolDetail"></p>
+          </article>
+        </div>
+        <h3 class="subsection-title" data-i18n="education.subjectsTitle"></h3>
+        <ul class="subjects-grid" id="subjects-grid"></ul>
       </div>
-      <div class="modal-body">
-        <form id="match-form" class="form" novalidate>
-          <div class="form-field">
-            <label for="mf-opponent" data-i18n="track.opponent">Opponent</label>
-            <input id="mf-opponent" name="opponent" type="text" required aria-describedby="mf-opponent-error" />
-            <p class="field-error" id="mf-opponent-error" role="alert" hidden></p>
-          </div>
-          <div class="form-field score-field">
-            <span class="label" id="mf-score-label" data-i18n="track.score">Score</span>
-            <div class="score-inputs" role="group" aria-labelledby="mf-score-label">
-              <input id="mf-score-us" name="scoreUs" type="number" min="0" max="99" required aria-describedby="mf-score-error" data-i18n-placeholder="track.us" placeholder="Us" />
-              <span class="score-sep" aria-hidden="true">:</span>
-              <input id="mf-score-them" name="scoreThem" type="number" min="0" max="99" required aria-describedby="mf-score-error" data-i18n-placeholder="track.them" placeholder="Them" />
+    </section>
+
+    <!-- 3. Projects & Skills -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="section-title" id="projects-heading" data-i18n="projects.title"></h2>
+        <p class="muted section-subtitle" data-i18n="projects.subtitle"></p>
+        <div class="project-list" id="project-list"></div>
+        <h3 class="subsection-title" data-i18n="projects.skillsTitle"></h3>
+        <ul class="skills-tags" id="skills-tags"></ul>
+      </div>
+    </section>
+
+    <!-- 4. Interests & Future Plans -->
+    <section class="section" id="interests" aria-labelledby="interests-heading">
+      <div class="container">
+        <h2 class="section-title" id="interests-heading" data-i18n="interests.title"></h2>
+        <div class="two-col">
+          <article class="card reveal">
+            <h3 data-i18n="interests.hobbiesTitle"></h3>
+            <p data-i18n="interests.hobbies"></p>
+          </article>
+          <article class="card reveal">
+            <h3 data-i18n="interests.plansTitle"></h3>
+            <p data-i18n="interests.plans"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact & Privacy -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-title" id="contact-heading" data-i18n="contact.title"></h2>
+        <p class="muted section-subtitle" data-i18n="contact.intro"></p>
+        <div class="contact-grid">
+          <form id="contact-form" novalidate>
+            <h3 data-i18n="contact.formTitle"></h3>
+            <div class="form-field">
+              <label for="cf-name" data-i18n="contact.nameLabel"></label>
+              <input type="text" id="cf-name" name="name" autocomplete="name" required data-i18n-placeholder="contact.namePlaceholder" aria-describedby="cf-name-error">
+              <p class="form-error" id="cf-name-error" role="alert" hidden></p>
             </div>
-            <p class="field-error" id="mf-score-error" role="alert" hidden></p>
-          </div>
-          <div class="form-field">
-            <label for="mf-date" data-i18n="track.date">Date</label>
-            <input id="mf-date" name="date" type="date" required aria-describedby="mf-date-error" />
-            <p class="field-error" id="mf-date-error" role="alert" hidden></p>
-          </div>
-          <button type="submit" class="btn btn-primary" data-i18n="track.add">Add match</button>
-        </form>
-
-        <p id="match-count" class="match-count" aria-live="polite"></p>
-        <ul id="match-list" class="match-list"></ul>
-        <p id="match-empty" class="match-empty" data-i18n="track.empty">No matches yet. Add your first one above.</p>
+            <div class="form-field">
+              <label for="cf-email" data-i18n="contact.emailLabel"></label>
+              <input type="email" id="cf-email" name="email" autocomplete="email" required data-i18n-placeholder="contact.emailPlaceholder" aria-describedby="cf-email-error">
+              <p class="form-error" id="cf-email-error" role="alert" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="cf-message" data-i18n="contact.messageLabel"></label>
+              <textarea id="cf-message" name="message" rows="5" required data-i18n-placeholder="contact.messagePlaceholder" aria-describedby="cf-message-error"></textarea>
+              <p class="form-error" id="cf-message-error" role="alert" hidden></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="contact.send"></button>
+              <button type="button" class="btn btn-ghost" id="cf-clear" data-i18n="contact.clear"></button>
+            </div>
+            <p class="form-success" id="cf-success" role="status" hidden></p>
+          </form>
+          <aside class="preview-panel" id="preview-panel" hidden aria-live="polite">
+            <h3 data-i18n="contact.previewTitle"></h3>
+            <dl class="preview-details">
+              <div><dt data-i18n="contact.nameLabel"></dt><dd id="pv-name"></dd></div>
+              <div><dt data-i18n="contact.emailLabel"></dt><dd id="pv-email"></dd></div>
+              <div><dt data-i18n="contact.messageLabel"></dt><dd id="pv-message"></dd></div>
+            </dl>
+            <div class="form-actions">
+              <a class="btn btn-primary" id="pv-mailto" href="#" data-i18n="contact.openMailApp"></a>
+              <button type="button" class="btn btn-ghost" id="pv-back" data-i18n="contact.clear"></button>
+            </div>
+          </aside>
+        </div>
       </div>
-    </dialog>
+    </section>
+  </main>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/visualizer.js"></script>
-    <script src="js/tracker.js"></script>
-  </body>
+  <footer class="site-footer">
+    <div class="container">
+      <h2 class="footer-title" data-i18n="footer.privacyTitle"></h2>
+      <p class="footer-privacy muted" data-i18n="footer.privacy"></p>
+      <p class="footer-meta">
+        <span>&copy; <span id="footer-year">2026</span> Edige Ilesbek. <span data-i18n="footer.rights"></span></span>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <span data-i18n="footer.license"></span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
 </html>

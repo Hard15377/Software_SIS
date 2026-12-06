@@ -1,93 +1,76 @@
-# Edige Ilesbek — Personal Portfolio
+# Edige Ilesbek — Resume & Portfolio
 
-A clean, minimalist, fully static personal portfolio for **Edige Ilesbek**,
-3rd-year Information Systems student at KBTU (Kazakh-British Technical University).
+A clean, minimalist, fully static personal resume and portfolio website for
+**Edige Ilesbek** — 3rd-year Information Systems student at Kazakh-British
+Technical University (KBTU), Almaty.
 
-Built with **pure semantic HTML5, modern CSS3 and modular vanilla JavaScript** —
-no frameworks, no build step, no backend. The site runs directly from any static
-host (including InfinityFree's `htdocs/`).
+Built with **pure semantic HTML5, modern CSS3 and Vanilla JavaScript** — no
+frameworks, no build step, no backend. Upload the files and it works.
 
 ## Features
 
-- **Three languages** — Kazakh (kk), Russian (ru) and English (en) with a persistent
-  `ҚАЗ | РУС | ENG` switcher in the sticky header. The selected language is stored in
-  `localStorage`, updates `<html lang>`, `<title>`, all labels and all validation
-  messages without reloading.
-- **Dark / light theme** toggle, respecting the OS preference on first visit.
-- **Two interactive mini-project demos** built into the page, with links to their
-  full GitHub repositories:
-  - *Sorting Algorithm Visualizer* — Bubble Sort & Selection Sort with Shuffle and
-    Speed controls (canvas-based). The standalone project also includes Insertion
-    Sort: [kbtu-dsa-visualizer](https://github.com/Hard15377/kbtu-dsa-visualizer).
-  - *Football Match Tracker* — log opponent, score and date; delete entries; all
-    records persisted in `localStorage`:
-    [football-match-tracker](https://github.com/Hard15377/football-match-tracker).
-- **Accessible contact form** — client-side validation in all 3 languages with a
-  message *preview only* (no backend, nothing is sent).
-- **Accessibility**: skip-to-content link, semantic landmarks, keyboard navigation,
-  ARIA labels translated per language, `prefers-reduced-motion` support, high-contrast
-  color tokens.
-- **Mobile-first responsive layout** with a hamburger menu below 760px.
-
-## Privacy
-
-The site collects and sends nothing. Language, theme and logged football matches are
-stored only in the visitor's own browser (`localStorage`). All content is real —
-no fabricated projects, grades, phone numbers or social links.
+- **Three full languages**: Kazakh (kk), Russian (ru), English (en).
+  Switching updates every visible string, `<html lang>`, `<title>`, form
+  labels, validation messages and `aria-label` attributes instantly, without
+  reloading or losing scroll position. The choice is saved in `localStorage`.
+- **Light / Dark theme** toggle, saved in `localStorage`, respects
+  `prefers-color-scheme` by default.
+- **Print / Save as PDF** button with dedicated `@media print` styles.
+- **Accessible**: skip-to-content link, semantic landmarks, visible
+  `:focus-visible` states, mobile hamburger menu, high-contrast palette,
+  `prefers-reduced-motion` support.
+- **Client-side contact form** that validates inputs in the active language
+  and opens a pre-filled `mailto:` draft — no backend, no data leaves the
+  browser.
+- **Privacy-first**: no phone number, address, grades or ID numbers are
+  published; a privacy statement is included in the footer.
 
 ## File structure
 
 ```
 .
-├── index.html          # Single-page semantic markup (all sections + modals)
-├── favicon.svg
+├── index.html        # Single-page semantic markup
 ├── css/
-│   └── style.css       # Design tokens, theming, layout, components
+│   └── style.css     # Design tokens, light/dark theme, responsive + print styles
 ├── js/
-│   ├── i18n.js         # All translations (kk / ru / en), content layer
-│   ├── app.js          # i18n renderer, theme, nav, modals, contact form
-│   ├── visualizer.js   # Sorting Algorithm Visualizer
-│   └── tracker.js      # Football Match Tracker (localStorage)
+│   ├── i18n.js       # ALL text strings (kk / ru / en) attached to window.I18N
+│   └── app.js        # Language switching, theme, menu, form, scroll reveal
+├── favicon.svg       # "EI" monogram
 ├── README.md
-└── AGENTS.md
+└── AGENTS.md         # Project scope, conventions, i18n rules, acceptance criteria
 ```
 
-The site source is maintained at
-[Hard15377/Software_SIS](https://github.com/Hard15377/Software_SIS). It is a
-static project: there is no package manager, build process or generated output.
-`SUBMISSION_DRAFTS.md`, when present locally, is coursework material and is not
-part of the website deployment.
+Scripts are loaded with plain `<script defer>` tags (no ES modules), so the
+site works from any static host or even from the local filesystem.
 
-## Run locally
+## Deploy to InfinityFree (`htdocs/`)
 
-No build step required. Either:
+1. Log in to the InfinityFree client area and open your hosting account.
+2. Open the **File Manager** (or connect via FTP with FileZilla).
+3. Navigate to the `htdocs/` folder.
+4. Upload **the contents of this project** (not the enclosing folder):
+   `index.html`, the `css/` folder, the `js/` folder and `favicon.svg`.
+   With FTP, drag-and-drop them into `htdocs/`.
+5. Make sure the final structure on the server is
+   `htdocs/index.html`, `htdocs/css/style.css`, `htdocs/js/i18n.js`,
+   `htdocs/js/app.js`, `htdocs/favicon.svg`.
+6. Visit your free subdomain (or custom domain). The site should load
+   immediately — no PHP, database or additional setup is required.
 
-- open `index.html` directly in a browser, or
-- serve the folder (recommended, avoids any file:// quirks):
+> Note: InfinityFree may show its own verification page on first visit;
+> complete it once and the site will open normally.
 
-```bash
-# any one of these:
-python3 -m http.server 8080
-npx serve .
-```
+## Local preview
 
-Then visit `http://localhost:8080`.
+Just open `index.html` in a browser, or serve the folder with any static
+server. Everything works offline except the Google Fonts request, which
+falls back to system fonts gracefully.
 
-## Deploy to InfinityFree
+## Real links
 
-1. Log in to the InfinityFree control panel and open the file manager, or connect
-   using FTP.
-2. Upload `index.html`, `favicon.svg`, the complete `css/` directory and the
-   complete `js/` directory into `htdocs/`, preserving the folder structure.
-3. Ensure `index.html` sits directly in `htdocs/`, with `css/style.css` and all
-   JavaScript files at their documented relative paths.
-4. Visit your domain — the site is live. PHP/MySQL are not used; any files in
-   `htdocs/` are served as-is.
-
-Live site: [https://edigeilesbeksis.infinityfree.me/](https://edigeilesbeksis.infinityfree.me/)
+- GitHub: [github.com/Hard15377](https://github.com/Hard15377)
+- Email: [edige.15377@gmail.com](mailto:edige.15377@gmail.com)
 
 ## License
 
 Released under the [MIT License](https://opensource.org/licenses/MIT).
-You may use, copy and modify this code freely with attribution; the personal
-content (education, bio) belongs to Edige Ilesbek.

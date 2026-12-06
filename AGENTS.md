@@ -1,87 +1,71 @@
-# AGENTS.md — Guide for AI Assistants
+# AGENTS.md — Project Scope & Conventions
 
-Scope and conventions for working on this repository. Any AI assistant or
-contributor must follow these rules to keep the project consistent.
+Static, multilingual personal resume & portfolio for **Edige Ilesbek**
+(3rd-year Information Systems student at KBTU). Pure HTML/CSS/JS, no
+frameworks, no build step, deployable as-is to InfinityFree `htdocs/`.
 
-## Project scope
+## Scope
 
-Personal, non-commercial, fully static portfolio for Edige Ilesbek
-(KBTU, Information Systems, 3rd year). No backend, no database, no server-side
-code, no package manager or build step. The website is served from static files
-and deployed to InfinityFree `htdocs/`.
+- Single page (`index.html`) with sections in this exact order:
+  1. Hero / Summary (bio, quick links, print/PDF button)
+  2. Education (KBTU + Jenis School) & Completed Subjects grid
+  3. Projects & Skills (3 real GitHub repos)
+  4. Interests & Future Plans
+  5. Contact & Privacy Statement
+- Files: `index.html`, `css/style.css`, `js/i18n.js`, `js/app.js`,
+  `favicon.svg`, `README.md`, `AGENTS.md`. Do not add other boilerplate,
+  modals or unused assets.
 
-The canonical website repository is
-https://github.com/Hard15377/Software_SIS. The two linked mini-project
-repositories are:
+## Truthful content rule
 
-- Sorting Algorithm Visualizer: https://github.com/Hard15377/kbtu-dsa-visualizer
-- Football Match Tracker: https://github.com/Hard15377/football-match-tracker
+Only facts supplied by the author. Never invent projects, employers,
+grades, phone numbers, addresses, ID numbers or social links. Contact is
+`edige.15377@gmail.com` only. All external project links use
+`target="_blank" rel="noopener noreferrer"`.
 
-The live portfolio is https://edigeilesbeksis.infinityfree.me/.
+## Conventions
 
-## Hard rules
-
-- **Privacy first.** Never invent or add: fake projects, grades, phone numbers,
-  home addresses, social media links, or any personal data beyond what is already
-  on the page. The two interactive projects and the site itself are the only
-  portfolio items.
-- **No backend.** Do not introduce server code, APIs, databases or tracking.
-  Persistence is `localStorage` only (language, theme, football matches).
-- **No frameworks, no build step.** Plain HTML5, CSS3 and vanilla JavaScript
-  loaded as classic scripts (no modules, no JSX, no bundler).
-- Contact form is preview-only: it must never send data anywhere.
-
-## Coding conventions
-
-- `index.html` — single page, semantic landmarks (`header`, `nav`, `main`,
-  `section`, `footer`), one `<dialog>` per in-page interactive demo. Project
-  cards link directly to the corresponding GitHub repositories.
-- `css/style.css` — mobile-first; design tokens as custom properties in
-  `:root` and `[data-theme="dark"]`; 8px spacing scale; no CSS frameworks.
-- `js/i18n.js` — all user-visible strings for Kazakh (`kk`), Russian (`ru`) and
-  English (`en`) live here as flat `key: value` dictionaries. Content never
-  lives in markup or JS logic.
-- `js/app.js`, `js/visualizer.js`, `js/tracker.js` — each is an IIFE exposing at
-  most one global (`window.SortingVisualizer`, `window.MatchTracker`).
-  `i18n.js` must load before the others.
-- Dynamic elements created in JS must be escaped (see `escapeHtml` in
-  `tracker.js`) to prevent XSS from stored values.
+- No ES modules. Scripts load as `<script defer src="js/i18n.js">` then
+  `<script defer src="js/app.js">`. All strings live in `js/i18n.js` under
+  `window.I18N`.
+- Theming via `data-theme` attribute on `<html>` plus CSS custom properties.
+  Light/dark choice stored in `localStorage` key `ei-theme`; language in
+  `ei-lang`.
+- Mobile-first CSS, 8px spacing scale, max 3 font weights, Inter + JetBrains
+  Mono (system-font fallback for offline use).
+- Colors: neutral base with a green accent (`#0f6b5c` light / `#4cc2ab`
+  dark). Never purple/indigo gradients.
 
 ## i18n rules
 
-- Supported languages: `kk`, `ru`, `en` (default fallback: `en`).
-- Mark translatable nodes with `data-i18n="key"`, ARIA labels with
-  `data-i18n-aria="key"`, placeholders with `data-i18n-placeholder="key"`.
-- Changing language must: update `<html lang>`, `document.title`, all marked
-  nodes and all validation messages, without reloading or losing scroll position.
-- Files must stay UTF-8; Kazakh-specific characters
-  (ә, ғ, қ, ң, ө, ұ, ү, һ, і) must render correctly — never transliterate.
-- Any new visible string requires an entry in **all three** language dictionaries.
-- Keep translation text and source files in UTF-8; test the language switcher
-  with each project link visible and actionable.
+- Languages: `kk` (default fallback), `ru`, `en` — all three are complete
+  and must render Kazakh-specific letters (`ә ғ қ ң ө ұ ү һ і`) correctly.
+  `<meta charset="UTF-8">` is mandatory.
+- Switching language must, without reload or scroll loss: update
+  `<html lang>`, `<title>`, nav, headings, education entries, project cards,
+  buttons, form labels, placeholders, validation messages, aria-labels and
+  dynamically rendered lists (subjects, projects, skills).
+- Never hardcode user-visible strings in `js/app.js` or `index.html`
+  attributes that already have a `data-i18n` binding.
 
-## Static deployment
+## Accessibility criteria
 
-Upload only `index.html`, `favicon.svg`, `css/` and `js/` to InfinityFree's
-`htdocs/`, preserving their relative paths. `index.html` must be at the root of
-`htdocs/`. The project has no package manifest, bundler output or runtime
-dependency; do not add generated or tool-specific artifacts to deployment.
+- Skip-to-content link, `header/nav/main/section/footer` landmarks.
+- Hamburger menu toggles `aria-expanded`; Escape closes it.
+- Form errors are linked via `aria-describedby`, use `role="alert"`, and
+  move focus to the first invalid field.
+- Visible `:focus-visible` outlines; contrast >= 4.5:1 for body text in
+  both themes; `prefers-reduced-motion` disables reveal animations.
 
 ## Acceptance criteria
 
-- [ ] Site loads from plain static hosting with no console errors.
-- [ ] Language switcher works in the sticky header on every screen size and
-      persists across reloads.
-- [ ] Dark/light toggle works and persists; respects OS preference initially.
-- [ ] Hamburger menu below 760px; all navigation reachable by keyboard;
-      skip-to-content link works.
-- [ ] Sorting Visualizer: shuffle, choose Bubble/Selection, speed control,
-      running comparison counter, animated canvas.
-- [ ] Match Tracker: add (opponent, score 0–99, date, not in the future),
-      delete, validation messages in the current language, survives reload
-      via localStorage.
-- [ ] Contact form: client-side validation in all 3 languages, preview only,
-      nothing sent.
-- [ ] Each mini-project has a working GitHub link with `target="_blank"` and
-      `rel="noopener noreferrer"`; the in-page demo controls still work.
-- [ ] Footer contains the Privacy Statement; page contains no fabricated data.
+- [x] Works when opened directly from the filesystem (no CORS/module errors).
+- [x] Language switcher `ҚАЗ | РУС | ENG` visible on desktop and mobile,
+      sticky header, persists across reloads.
+- [x] Theme toggle persists across reloads; print button produces a clean
+      PDF via `@media print` (chrome hidden, black-on-white, no page overflow).
+- [x] All three projects link to the real GitHub repositories in a new tab.
+- [x] Contact form validates in the active language and either opens a
+      prefilled `mailto:` draft or shows a confirmation preview; nothing is
+      sent to any server.
+- [x] No fabricated data; privacy statement present in the footer.
